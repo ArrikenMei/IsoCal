@@ -1,6 +1,10 @@
 # IsoCal
 
-**Training-Free Dual-Space Statistical Calibration and Evidence Fusion for Ultra-Short Gait Recognition**
+**From short probes to full galleries: Length calibration and neighborhood refinement for gait recognition**
+
+This repository provides the **first-pass IsoCal matcher and calibration scripts**
+described in the manuscript. The optional second pass, **IsoCal+**, refines the
+ranking using the local neighborhood and is not included in this release.
 
 IsoCal matches a short probe to full-length gallery sequences without retraining
 the gait encoder. Each enrollment stores the full embedding and two averages of
@@ -8,8 +12,8 @@ short-window embeddings. At query time, the probe length determines which
 gallery prototypes to compare and how to calibrate the probe. No other probes
 are needed.
 
-This repository implements the matcher and the fixed-length experiments on
-CCPG, Gait3D and SUSTech1K. It includes a feature exporter, a low-memory scoring
+The evaluation scripts cover fixed-length probes on CCPG, Gait3D and SUSTech1K.
+The release includes a feature exporter, a low-memory scoring
 path, an OpenGait silhouette adapter and synthetic tests. Datasets, pretrained
 encoders, checkpoints, per-subject features and private manifests are not bundled.
 
@@ -86,7 +90,7 @@ more parts, the default is to process 16 parts at a time. This path first
 accumulates branch means over **all** parts, then recomputes blocks for fusion.
 It trades computation for memory without changing the normalization domain.
 
-## Results reported in the manuscript
+## First-pass results reported in the manuscript
 
 Percentages averaged across encoders and probe lengths (2, 4, 8, 16, 30 frames):
 
